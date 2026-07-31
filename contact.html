@@ -61,10 +61,10 @@
 
   <!-- Contact layout -->
   <section class="contact-layout">
-<form class="contact-form" id="contactForm">
-  <h2>Send Us a Message</h2>
+    <form class="contact-form" id="contactForm">
+      <h2>Send Us a Message</h2>
 
-  <div id="formStatus" class="form-status" style="display:none; margin-bottom: 1rem;"></div>
+      <div id="formStatus" class="form-status" style="display:none; margin-bottom: 1rem;"></div>
 
       <div class="form-row">
         <div class="form-group">
@@ -91,6 +91,11 @@
       <div class="form-group">
         <label for="message">Message</label>
         <textarea id="message" name="message" rows="6" placeholder="Tell us how we can help..." required></textarea>
+      </div>
+
+      <!-- Honeypot field for bot protection (Hidden from human users) -->
+      <div style="display:none;" aria-hidden="true">
+        <input type="text" name="website_url" id="website_url" tabindex="-1" autocomplete="off">
       </div>
 
       <button type="submit" class="btn btn-primary">Send Message</button>
@@ -216,12 +221,13 @@
         <a href="#">Terms of Service</a>
       </div>
     </div>
+    
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>
-  (function() {
-    emailjs.init({ publicKey: "zExIjP-GyaMrJnwZV" });
-  })();
-</script>
+      (function() {
+        emailjs.init({ publicKey: "zExIjP-GyaMrJnwZV" });
+      })();
+    </script>
     <script src="js/script.js"></script>
   </footer>
 

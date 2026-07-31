@@ -197,13 +197,34 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* --- 9. EmailJS Contact Form Integration --- */
+  /* --- 9. Secure EmailJS Contact Form Integration --- */
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
 
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
+
+      // Security 1: Honeypot check (Silent drop for spam bots)
+      const honeypot = contactForm.querySelector('input[name="website_url"]');
+      if (honeypot && honeypot.value !== '') {
+        console.warn('Bot submission blocked.');
+        return;
+      }
+
+      // Security 2: Input Sanitization & Empty String Validation
+      const nameInput = contactForm.querySelector('#name');
+      const emailInput = contactForm.querySelector('#email');
+      const messageInput = contactForm.querySelector('#message');
+
+      if (!nameInput?.value.trim() || !emailInput?.value.trim() || !messageInput?.value.trim()) {
+        if (formStatus) {
+          formStatus.style.display = 'block';
+          formStatus.style.color = '#c62828';
+          formStatus.textContent = 'Please fill out all required fields properly.';
+        }
+        return;
+      }
 
       const submitBtn = contactForm.querySelector('button[type="submit"]');
       const originalBtnText = submitBtn ? submitBtn.textContent : 'Send Message';
@@ -222,9 +243,18 @@ document.addEventListener('DOMContentLoaded', () => {
           if (formStatus) {
             formStatus.style.display = 'block';
             formStatus.style.color = '#2e7d32';
-            formStatus.textContent = "Thank you! Your message has been sent successfully.";
+            formStatus.textContent = 'Thank you! Your message has been sent successfully.';
           }
           contactForm.reset();
+
+          // Security 3: Rate Limiting Cooldown (10s lock out before allowing another send)
+          if (submitBtn) {
+            submitBtn.textContent = 'Sent ✓';
+            setTimeout(() => {
+              submitBtn.textContent = originalBtnText;
+              submitBtn.disabled = false;
+            }, 10000);
+          }
         })
         .catch((error) => {
           console.error('EmailJS Error:', error);
@@ -233,8 +263,6 @@ document.addEventListener('DOMContentLoaded', () => {
             formStatus.style.color = '#c62828';
             formStatus.textContent = 'Oops! Failed to send message. Please try again.';
           }
-        })
-        .finally(() => {
           if (submitBtn) {
             submitBtn.textContent = originalBtnText;
             submitBtn.disabled = false;
