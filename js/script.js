@@ -36,12 +36,13 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* --- 2. Mobile Nav Toggle --- */
-  const navToggle = document.getElementById('navToggle');
-  const mainNav = document.getElementById('mainNav');
+  /* --- 2. Mobile Nav Toggle (Updated Selector Fallbacks & Outside Click) --- */
+  const navToggle = document.querySelector('.mobile-menu-btn') || document.getElementById('navToggle');
+  const mainNav = document.getElementById('mainNav') || document.querySelector('.main-nav');
 
   if (navToggle && mainNav) {
-    navToggle.addEventListener('click', () => {
+    navToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
       const isOpen = mainNav.classList.toggle('is-open');
       navToggle.setAttribute('aria-expanded', isOpen);
     });
@@ -51,6 +52,13 @@ document.addEventListener('DOMContentLoaded', () => {
         mainNav.classList.remove('is-open');
         navToggle.setAttribute('aria-expanded', 'false');
       });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!mainNav.contains(e.target) && !navToggle.contains(e.target)) {
+        mainNav.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
@@ -62,19 +70,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (searchWrap && searchToggleBtn) {
     const openSearch = () => {
-      searchWrap.classList.add('is-active');
+      searchWrap.classList.add('is-active','active');
       searchToggleBtn.setAttribute('aria-expanded', 'true');
       if (searchInput) searchInput.focus();
     };
 
     const closeSearch = () => {
-      searchWrap.classList.remove('is-active');
+      searchWrap.classList.remove('is-active','active');
       searchToggleBtn.setAttribute('aria-expanded', 'false');
     };
 
     searchToggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (searchWrap.classList.contains('is-active')) {
+      if (searchWrap.classList.contains('is-active')|| searchWrap.classList.contains('active')) {
         closeSearch();
       } else {
         openSearch();
