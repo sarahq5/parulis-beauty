@@ -5,7 +5,8 @@ and haircare brand. Built with plain HTML/CSS/JS plus an EmailJS-powered
 contact form.
 
 ---
-
+## Home page
+![Homepage Preview](images/homepage.jpg)
 ## File structure
 
 ```
@@ -15,17 +16,15 @@ purelis-beauty/
 ├── about.html              Brand story, stats, values, CTA
 ├── contact.html              Contact form, info cards, map placeholder
 ├── css/
-│   └── style.css              (referenced by every page — not included here)
+│   ├── base.css            # Global variables, typography, resets
+│   ├── layout.css          # Header, navigation, footer, grid structures
+│   └── pages.css           # Page-specific styling & responsive breakpoints
 ├── js/
 │   └── script.js               Shared site behavior
 └── images/
-    ├── 2.jpg, body1–4.jpg, hair1.jpg, hair3.jpg, skin1.jpg, makeup1.jpg
+    ├── hero2.jpg, body1–4.jpg, hair1.jpg, hair3.jpg, skin1.jpg, makeup1.jpg
     └── ... (used across hero, categories, and product cards)
 ```
-
-> Note: `shop.html` links to a cart icon pointing at `cart.html`, which
-> wasn't part of the files reviewed here — you'll want to add that page
-> (or point the icon elsewhere) before launch.
 
 Every page shares the same `topbar` → `header` → page content → `footer`
 structure, and all four pages load the same `css/style.css` and
@@ -64,9 +63,9 @@ structure, and all four pages load the same `css/style.css` and
 
 The form in `contact.html` sends through EmailJS using:
 
-- Public key: `zExIjP-GyaMrJnwZV`
-- Service ID: `service_szfgtsi`
-- Template ID: `template_yj7j27d`
+- Public key: 
+- Service ID: 
+- Template ID: 
 
 Before this works on a live domain, add that domain to EmailJS's allowed
 origins:
@@ -116,12 +115,19 @@ python3 -m http.server 8000
 ```
 
 then visit `http://localhost:8000`.
+## Built with
+This project is engineered as a lightweight, framework-agnostic web application built on modern web standards:
+
+* **HTML5** — Semantic, accessible layout structure across all pages.
+* **CSS3** — Modular component styling utilizing native CSS custom properties (variables), Flexbox, CSS Grid, and responsive media queries.
+* **Vanilla JavaScript (ES6+)** — Client-side DOM manipulation, custom interactive UI components (carousel, modal, sticky navigation), and dynamic event handling without external framework dependencies.
+* **EmailJS Integration** — Asynchronous, serverless contact form submission directly from the client.
+* **Google Fonts** — Typography powered by *Marcellus* (serif headings) and *Jost* (sans-serif body copy).
 
 ## Known gaps to close before launch
 
-- `cart.html` is linked but not included/built yet
+- `cart.html` not included/built yet
 - Shop filters, sort dropdown, and pagination are visual only — no
   filtering/sorting logic is attached to the product grid
 - The map on the contact page is a placeholder, not a real embed
-- The footer newsletter form doesn't send anywhere yet — the "Subscribe"
-  button just resets the field
+- the "Subscribe" button just resets the field
