@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Purelis Beauty — Base Styles
+   Reset, custom properties, typography, and shared UI elements.
+   Loaded on every page, before layout.css and the page-specific file.
+   ========================================================================== */
+
+:root {
+  --primary-green: #15683e;       /* Rich dark green */
+  --primary-green-hover: #26503b; /* Slightly lighter forest green */
+  --accent-green-light: #e8f0ec;  /* Soft sage tint for link hover */
+  --text-light: #ffffff;
+
+  --cream: #F7F4EE;
+  --cream-dark: #3c8661;
+  --sage: #5B6650;
+  --sage-dark: #47513D;
+  --sage-light: #8B9A7C;
+  --ink: #262620;
+  --ink-soft: #6B695F;
+  --white: #FFFFFF;
+  --border: #E4DFD3;
+  --gold-badge: #B08A4E;
+
+  --font-display: 'Marcellus', serif;
+  --font-body: 'Jost', sans-serif;
+
+  --max-width: 1240px;
+}
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  margin: 0;
+  color: var(--ink);
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* ==========================================================================
+   Buttons & Links
+   Shared across header, hero, cards, footer, forms — every page uses these.
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  border-radius: 3px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover { opacity: 0.88; }
+
+.btn-primary {
+  background: var(--sage-dark);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  background-color: var(--primary-green);
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 600;
+  border: 2px solid var(--primary-green);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-green-hover);
+  border-color: var(--primary-green-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(27, 59, 43, 0.25);
+}
+
+.btn-secondary {
+  background: var(--cream);
+  color: var(--sage-dark);
+}
+
+.btn-link {
+  color: var(--primary-green);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 20px;
+  border-radius: 9999px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-link:hover {
+  background-color: var(--accent-green-light);
+}
+
+.btn-link span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.btn-link:hover span {
+  transform: translateX(5px);
+}
+
+.text-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink, #1a1a1a);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.text-link:hover {
+  color: var(--sage-dark, #26503b);
+}
+
+.text-link .arrow {
+  transition: transform 0.25s ease;
+}
+
+.text-link:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Scrollbar
+   ========================================================================== */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream, #F7F4EE);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-green-hover, #26503b);
+  border-radius: 9999px;
+  border: 2px solid var(--cream, #F7F4EE);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-green, #15683e);
+}
+
+/* ==========================================================================
+   Scroll-reveal utility
+   The base class lives here since every page uses it. Component-specific
+   transition-delay stagger rules (e.g. nth-child on a page's cards) live
+   in that page's own file, next to the component they belong to.
+   ========================================================================== */
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
